@@ -11,25 +11,10 @@ namespace TodoApp
         public int Id { get; set; }
         public string Title { get; set; }
         public bool IsSuccess { get; set; }
-
         public override string ToString()
         {
             return $"[{(IsSuccess ? "x" : " ")}] {Id} ({Title})";
         }
 
-        public string ToFileString()
-        {
-            return $"{Id}; {IsSuccess};{Title}";
-        }
-        public static Todo FormFileString(string line)
-        {
-            var parts = line.Split(";");
-            return new Todo
-            {
-                Id = int.Parse(parts[0]),
-                IsSuccess = bool.Parse(parts[1]),
-                Title = parts[2],
-            };
-        }
     }
 }
